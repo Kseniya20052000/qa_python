@@ -58,6 +58,6 @@ class BooksCollector:
 
     def get_books_count(self):
     #Возвращает количество книг в коллекции.
-        return len(self.books_collector)
+        return len(self.books_genre)
 
 

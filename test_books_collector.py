@@ -95,6 +95,73 @@ class TestBooksCollector:
         assert "Страшная история" not in result  # книги с возрастным рейтингом не должны быть
 
 
-    def test_get_books_count_empty(self):
-    #Тест для пустой коллекции.
-        assert self.books_collector.get_books_count() == 0
+    def test_get_books_count_empty(self, collector):
+    #Тест для пустой коллекции."""
+        assert collector.get_books_count() == 0
+
+
+    def test_get_books_count_with_books(self, collector):
+    #Тест с несколькими книгами в коллекции."""
+    # Добавляем несколько книг
+        collector.add_new_book("Книга 1")
+        collector.add_new_book("Книга 2")
+        collector.add_new_book("Книга 3")
+    # Проверяем, что счётчик показывает правильное количество
+        assert collector.get_books_count() == 3
+
+    # Тест для add_book_in_favorites
+    def test_add_book_in_favorites(self, collector):
+    # Добавление книги в избранное.
+        book_name = "Любимая книга"
+        collector.add_new_book(book_name)
+        collector.add_book_in_favorites(book_name)
+
+        assert book_name in collector.get_list_of_favorites_books()
+
+    def test_add_nonexistent_book_to_favorites(self, collector):
+    # Попытка добавить несуществующую книгу в избранное.
+        collector.add_book_in_favorites("Несуществующая книга")
+
+        assert len(collector.get_list_of_favorites_books()) == 0
+
+    def test_add_duplicate_to_favorites(self, collector):
+    # Попытка добавить одну и ту же книгу дважды в избранное.
+        book_name = "Уникальная книга"
+        collector.add_new_book(book_name)
+        collector.add_book_in_favorites(book_name)
+        collector.add_book_in_favorites(book_name)  # повторная попытка
+
+    # В избранном должна быть только одна копия
+        assert len(collector.get_list_of_favorites_books()) == 1
+        assert book_name in collector.get_list_of_favorites_books()
+
+    # Тест для delete_book_from_favorites
+    def test_delete_book_from_favorites(self, collector):
+    # Удаление книги из избранного.
+        book_name = "Книга для удаления"
+        collector.add_new_book(book_name)
+        collector.add_book_in_favorites(book_name)
+        collector.delete_book_from_favorites(book_name)
+
+        assert book_name not in collector.get_list_of_favorites_books()
+
+    def test_delete_nonexistent_from_favorites(self, collector):
+    # Попытка удалить несуществующую книгу из избранного.
+        initial_favorites = collector.get_list_of_favorites_books().copy()
+        collector.delete_book_from_favorites("Несуществующая книга")
+    # Список избранного не должен измениться
+        assert collector.get_list_of_favorites_books() == initial_favorites
+
+    # Тест для get_list_of_favorites_books
+    def test_get_list_of_favorites_books(self, collector):
+    # Получение списка избранных книг.
+        favorite_books = ["Книга А", "Книга Б", "Книга В"]
+
+        for book in favorite_books:
+            collector.add_new_book(book)
+            collector.add_book_in_favorites(book)
+
+        result = collector.get_list_of_favorites_books()
+        assert sorted(result) == sorted(favorite_books)
+
+
