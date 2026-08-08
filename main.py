@@ -56,4 +56,8 @@ class BooksCollector:
     def get_list_of_favorites_books(self):
         return self.favorites
 
+    def get_books_count(self):
+    #Возвращает количество книг в коллекции.
+        return len(self.books_collector)
+
 

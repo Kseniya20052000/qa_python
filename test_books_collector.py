@@ -93,3 +93,8 @@ class TestBooksCollector:
         assert "Детская сказка" in result
         assert "Весёлый рассказ" in result
         assert "Страшная история" not in result  # книги с возрастным рейтингом не должны быть
+
+
+    def test_get_books_count_empty(self):
+    #Тест для пустой коллекции.
+        assert self.books_collector.get_books_count() == 0
