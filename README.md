@@ -1,3 +1,4 @@
+
 # Проект BooksCollector
 
 ## Реализованные тесты
@@ -17,3 +18,6 @@
 13. **test_delete_book_from_favorites** — удаление книги из избранного.
 14. **test_delete_nonexistent_from_favorites** — удаление несуществующей книги.
 15. **test_get_list_of_favorites_books** — возврат списка избранного.
+
+# qa_python
+
